@@ -1,93 +1,230 @@
-# tp-mongodb-bda
+# Compte rendu : TP NoSQL et MongoDB
 
+**Cours :** BDA Master 1 iWOCS, Université Le Havre Normandie
+**Binôme :** Sofia AIT OUCHEGGOU, Lydia AINOUCHE
+**Parties traitées :** A (explorer `movies`) et C (agrégations)
 
+Les requêtes complètes sont dans `partie-a.js` et `partie-c.js`.
 
-## Getting started
+## 1. Partie A : explorer la collection `movies`
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### A1. Nombre de documents
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://www-apps.univ-lehavre.fr/forge/as264239/tp-mongodb-bda.git
-git branch -M main
-git push -uf origin main
+```js
+db.movies.countDocuments({})
 ```
 
-## Integrate with your tools
+**Résultat :** 21349 documents.
 
-* [Set up project integrations](https://www-apps.univ-lehavre.fr/forge/as264239/tp-mongodb-bda/-/settings/integrations)
+### A2. Structure d'un document
 
-## Collaborate with your team
+```js
+db.movies.findOne()
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+**Réponse :**
+- Champs imbriqués (sous-documents) : `imdb`, `awards`, `tomatoes`
+- Tableaux : `genres`, `cast`, `directors`, `writers`, `countries`, `languages`
+- 
+```js
+573a1390f29313caabcd42e8,"{""wins"": 1, ""nominations"": 0, ""text"": ""1 win.""}","[""A.C. Abadie"", ""Gilbert M. 'Broncho Billy' Anderson"", ""George Barnes"", ""Justus D. Barnes""]","[""USA""]","[""Edwin S. Porter""]",Among the earliest existing films in American cinema - notable as the first film that presented a narrative story to tell - it depicts a group of cowboy outlaws who hold up a train and rob the passengers. They are then pursued by a Sheriff's posse. Several scenes have color included - all hand tinted.,"[""Short"", ""Western""]","{""rating"": 7.4, ""votes"": 9847, ""id"": 439}","[""English""]",2015-08-13 00:27:59.177000000,0,"A group of bandits stage a brazen train hold-up, only to find a determined posse hot on their heels.",https://m.media-amazon.com/images/M/MV5BMTU3NjE5NzYtYTYyNS00MDVmLWIwYjgtMmYwYWIxZDYyNzU2XkEyXkFqcGdeQXVyNzQzNzQxNzI@._V1_SY1000_SX677_AL_.jpg,TV-G,1903-12-01T00:00:00.000Z,11,The Great Train Robbery,"{""viewer"": {""rating"": 3.7, ""numReviews"": 2559, ""meter"": 75}, ""fresh"": 6, ""critic"": {""rating"": 7.6, ""numReviews"": 6, ""meter"": 100}, ""rotten"": 0, ""lastUpdated"": {""$date"": ""2015-08-08T19:16:10.000Z""}}",movie,1903
+```
 
-## Test and Deploy
+Un document MongoDB regroupe en un seul endroit des informations qui seraient réparties sur plusieurs tables en SQL.
 
-Use the built-in continuous integration in GitLab.
+### A3. Films de 1994
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+```js
+db.movies.find({ year: 1994 }, { title: 1, year: 1, _id: 0 })
+```
 
-***
+**Résultat :** À COMPLÉTER films trouvés (exemples : À COMPLÉTER).
+**Explication :** le premier argument est le filtre (le `WHERE`), le second la projection (le `SELECT`). `_id: 0` masque l'identifiant.
 
-# Editing this README
+```js
+Anna ot 6 do 18,1994
+Backbeat,1994
+Belovy,1994
+Beyond Bedlam,1994
+Bob's Birthday,1994
+Deadly Advice,1994
+Jeanne la Pucelle II - Les prisons,1994
+Johnny One Hundred Pesos,1994
+The Return of Jafar,1994
+Some Folks Call It a Sling Blade,1994
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### A4. Drames avec une note imdb supérieure à 8,5
 
-## Suggestions for a good README
+```js
+db.movies.find(
+  { genres: "Drama", "imdb.rating": { $gt: 8.5 } },
+  { title: 1, "imdb.rating": 1, _id: 0 }
+).sort({ "imdb.rating": -1 }).limit(10)
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Résultat :** le film le mieux noté est À COMPLÉTER (note À COMPLÉTER).
+**Explication :** `genres` est un tableau, MongoDB teste donc s'il contient `"Drama"`. Pour atteindre un champ d'un sous-document, on utilise la notation pointée : `"imdb.rating"`.
 
-## Name
-Choose a self-explaining name for your project.
+```js
+"{""rating"": 9.6}",Band of Brothers
+"{""rating"": 9.3}",The Shawshank Redemption
+"{""rating"": 9.3}",The Shawshank Redemption
+"{""rating"": 9.2}",The Decalogue
+"{""rating"": 9.2}",The Godfather
+"{""rating"": 9.1}",Pride and Prejudice
+"{""rating"": 9.1}",The Godfather: Part II
+"{""rating"": 9}",North & South
+"{""rating"": 9}",Heart of a Dog
+"{""rating"": 9}",The Marathon Family
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### A5. Films avec un acteur choisi
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```js
+db.movies.find({ cast: "Tom Hanks" }, { title: 1, year: 1, _id: 0 })
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+**Résultat :** 20 films avec Tom Hanks.
+**Explication :** même principe qu'en A4, appliqué au tableau `cast`.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+```js
+Splash,1984
+Nothing in Common,1986
+Big,1988
+Punchline,1988
+The 'Burbs,1989
+Turner & Hooch,1989
+The Bonfire of the Vanities,1990
+A League of Their Own,1992
+Philadelphia,1993
+Sleepless in Seattle,1993
+```
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### A6. Films sans champ `plot`
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```js
+db.movies.find({ plot: { $exists: false } }, { title: 1, _id: 0 })
+db.movies.countDocuments({ plot: { $exists: false } })
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+**Résultat :** 1146 films n'ont pas de champ `plot`.
+**Explication :** le champ est simplement absent du document, il n'y a pas de valeur `NULL`. C'est la flexibilité du schéma libre.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### A7. Les champs ont-ils toujours le même type ?
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```js
+db.movies.countDocuments({ year: { $type: "string" } })
+db.movies.countDocuments({ "imdb.rating": { $type: "string" } })
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+**Résultat :** `year` est du texte dans 35 films, `imdb.rating` est du texte dans 61 films.
+**Réponse :** non, les types ne sont pas toujours les mêmes. MongoDB n'impose aucun type par défaut. C'est le risque du schéma libre : des données incohérentes peuvent apparaître. On peut les éviter avec une validation `$jsonSchema`. Cela justifie le `$match` de la question C2.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+---
 
-## License
-For open source projects, say how it is licensed.
+## 3. Partie C : agrégations
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### C1. Nombre de films par genre
+
+```js
+db.movies.aggregate([
+  { $unwind: "$genres" },
+  { $group: { _id: "$genres", nombre: { $sum: 1 } } },
+  { $sort: { nombre: -1 } }
+])
+```
+
+**Résultat :** le genre le plus fréquent est Drama (12385 films), suivi de Comedy et 6532.
+**Explication :** `$unwind` produit un document par genre (un film Drama + Crime devient deux documents). `$group` regroupe par genre et compte avec `$sum: 1`. `$sort: -1` trie du plus grand au plus petit.
+
+### C2. Note imdb moyenne par décennie
+
+```js
+db.movies.aggregate([
+  { $match: { year: { $type: "number" }, "imdb.rating": { $type: "number" } } },
+  { $group: {
+      _id: { $subtract: ["$year", { $mod: ["$year", 10] }] },
+      moyenne: { $avg: "$imdb.rating" },
+      nombre: { $sum: 1 } } },
+  { $sort: { _id: 1 } }
+])
+```
+
+**Résultat :**
+
+| Décennie | Note moyenne | Nombre de films |
+|---|---|---|
+| 1890 | 5.9 | 2 |
+| 1900 | 7 | 2 |
+| 1920 | 7.235416666666667 | 48 |
+
+**Observation :** la note moyenne évolue au fil des décennies et le nombre aussi.
+**Explication :** `$match` écarte les années et notes qui ne sont pas des nombres. La décennie se calcule par année moins le reste de la division par 10 : 1994 − 4 = 1990.
+
+### C3. Les 5 réalisateurs avec le plus de films
+
+```js
+db.movies.aggregate([
+  { $unwind: "$directors" },
+  { $group: { _id: "$directors", nombre: { $sum: 1 } } },
+  { $sort: { nombre: -1 } },
+  { $limit: 5 }
+])
+```
+
+**Résultat :**
+
+| Rang | Réalisateur | Nombre de films |
+|---|---|---|
+| 1 | Woody Allen | 40 |
+| 2 | Martin Scorsese | 32 |
+| 3 | Takashi Miike | 31 |
+| 4 | Steven Spielberg | 29 |
+| 5 | John Ford | 29 |
+
+### C4. Les 10 films les plus commentés
+
+```js
+db.comments.aggregate([
+  { $group: { _id: "$movie_id", nb: { $sum: 1 } } },
+  { $sort: { nb: -1 } },
+  { $limit: 10 },
+  { $lookup: { from: "movies", localField: "_id",
+               foreignField: "_id", as: "film" } },
+  { $unwind: "$film" },
+  { $project: { _id: 0, titre: "$film.title", nb: 1 } }
+])
+```
+
+**Résultat :** le film le plus commenté est The Taking of Pelham 1 2 3 (161 commentaires).
+**Explication :** on part de la collection `comments`. On compte les commentaires par `movie_id`, on garde les 10 premiers, et seulement ensuite on fait le `$lookup` : joindre 10 lignes coûte beaucoup moins cher que joindre toute la collection. `$unwind` déplie le tableau `film` produit par `$lookup`, et `$project` choisit les champs affichés.
+
+### C5. `num_mflix_comments` comparé au nombre réel de commentaires
+
+```js
+db.movies.aggregate([
+  { $match: { num_mflix_comments: { $gt: 0 } } },
+  { $limit: 5 },
+  { $lookup: { from: "comments", localField: "_id",
+               foreignField: "movie_id", as: "c" } },
+  { $project: { _id: 0, title: 1, num_mflix_comments: 1,
+                reel: { $size: "$c" } } }
+])
+```
+
+**Résultat :**
+
+| Film | num_mflix_comments | Nombre réel |
+|---|---|---|
+| A Corner in Wheat | 1 | 1 |
+| Traffic in Souls | 1 | 1 |
+| In the Land of the Head Hunters | 1 | 1 |
+
+**Observation :** les deux valeurs identiques pour les films testés.
+
+**Intérêt du champ :** c'est une duplication volontaire (dénormalisation). Le nombre de commentaires d'un film s'obtient en une seule lecture, sans jointure ni comptage, ce qui est plus rapide, surtout sur un cluster réparti.
+
+**Risque :** le compteur peut devenir faux. MongoDB n'a ni clés étrangères ni mise à jour automatique : l'application doit modifier le compteur à chaque ajout ou suppression de commentaire. En cas d'oubli ou de panne entre deux opérations, les deux valeurs divergent.
+
+---

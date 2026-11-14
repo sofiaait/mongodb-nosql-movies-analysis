@@ -63,7 +63,7 @@ db.movies.find(
 ).sort({ "imdb.rating": -1 }).limit(10)
 ```
 
-**Résultat :** le film le mieux noté est À COMPLÉTER (note À COMPLÉTER).
+**Résultat :** le film le mieux noté est Band of Brothers (note 9.6).
 **Explication :** `genres` est un tableau, MongoDB teste donc s'il contient `"Drama"`. Pour atteindre un champ d'un sous-document, on utilise la notation pointée : `"imdb.rating"`.
 
 ```js

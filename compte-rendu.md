@@ -135,7 +135,7 @@ db.movies.aggregate([
 ])
 ```
 
-**Résultat :** le genre le plus fréquent est Drama (12385 films), suivi de Comedy et 6532.
+**Résultat :** le genre le plus fréquent est Drama (12385 films), suivi de Comedy et Romance.
 **Explication :** `$unwind` produit un document par genre (un film Drama + Crime devient deux documents). `$group` regroupe par genre et compte avec `$sum: 1`. `$sort: -1` trie du plus grand au plus petit.
 
 ### C2. Note imdb moyenne par décennie

@@ -1,7 +1,6 @@
 # Compte rendu : TP NoSQL et MongoDB
 
 **Cours :** BDA Master 1 iWOCS, Université Le Havre Normandie
-**Binôme :** Sofia AIT OUCHEGGOU, Lydia AINOUCHE
 **Parties traitées :** A (explorer `movies`) et C (agrégations)
 
 Les requêtes complètes sont dans `partie-a.js` et `partie-c.js`.

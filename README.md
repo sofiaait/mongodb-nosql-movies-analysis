@@ -1,11 +1,9 @@
+# MongoDB – NoSQL Database
 
-﻿# TP MongoDB - BDA Master 1 iWOCS
+University project focused on exploring and querying a MongoDB database using movie datasets.
 
-Binôme : Sofia AIT OUCHEGGOU, Lydia AINOUCHE
+The project covers document exploration, CRUD operations, aggregation pipelines and data analysis.
 
-- compte-rendu.md : compte rendu des parties A et C
-- partie-a.js : requêtes de la partie A
-- partie-c.js : requêtes de la partie C
+**Technologies:** MongoDB, JavaScript, NoSQL.
 
-# mongodb-nosql-movies-analysis
-
+**Course:** Master 1 IWOCS – Université Le Havre Normandie.
